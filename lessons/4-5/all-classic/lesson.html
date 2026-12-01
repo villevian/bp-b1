@@ -254,7 +254,7 @@ function ctlOf(p){const r=document.getElementById("r_"+p);return r&&r.parentElem
 function after(p,user){const ks=keysOf(p);if(!ks.length)return;ks.forEach(k=>{if(REV.has(k))paint(k)});const nr=ks.filter(k=>REV.has(k)).length,rr=document.getElementById("r_"+p);if(nr&&rr)rr.textContent=rr.textContent.replace(/ ✓ Well done!/,"")+" · 👁 "+nr+" shown";
  if(user&&!VW){CHK.add(p);TR[p]=(TR[p]||0)+1}
  const c=ctlOf(p);if(!c||VW)return;const old=c.querySelector(".akshow");const wrong=ks.filter(k=>!REV.has(k)&&!good(k));
- if(!wrong.length||(TR[p]||0)<3){if(old)old.remove();const n=c.querySelector(".aknote");if(n&&!wrong.length)n.remove();return}
+ if(!wrong.length||(TR[p]||0)<1){if(old)old.remove();const n=c.querySelector(".aknote");if(n&&!wrong.length)n.remove();return}
  if(old)return;const b=document.createElement("button");b.type="button";b.className="akshow";b.textContent="👁 Show answer";
  b.title="After this you can't change these answers · після цього змінити відповідь не можна";
  b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="👁 Sure? You won't be able to change it";return}
